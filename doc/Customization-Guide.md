@@ -1,7 +1,7 @@
-# cargo-optimize Customization Guide
+# autotune Customization Guide
 
 ## Overview
-While cargo-optimize aims for **zero-configuration optimization**, power users should have full control over every aspect. Here's a comprehensive breakdown of all customizable features and how users can configure them.
+While autotune aims for **zero-configuration optimization**, power users should have full control over every aspect. Here's a comprehensive breakdown of all customizable features and how users can configure them.
 
 ## 🎯 Percentage Support
 Many numeric configurations support **percentage notation** where a maximum value can be determined:
@@ -21,9 +21,9 @@ max_build_memory = "80%"  # 80% of system RAM
 ## Configuration Hierarchy
 
 ```toml
-# 1. Project-level: cargo-optimize.toml (highest priority)
-# 2. User-level: ~/.cargo-optimize/config.toml
-# 3. System-level: /etc/cargo-optimize/config.toml
+# 1. Project-level: autotune.toml (highest priority)
+# 2. User-level: ~/.autotune/config.toml
+# 3. System-level: /etc/autotune/config.toml
 # 4. Defaults: Built-in optimizations (lowest priority)
 ```
 
@@ -39,7 +39,7 @@ max_build_memory = "80%"  # 80% of system RAM
 
 ### How to Customize
 ```toml
-# cargo-optimize.toml
+# autotune.toml
 [linker]
 # Force specific linker (override auto-detection)
 preferred = "mold"  # Options: "mold", "lld", "gold", "default", "auto"
@@ -323,13 +323,13 @@ max_per_crate = "25%"  # 25% of max_build_memory
 [logging]
 level = "info"  # or "debug", "warn", "error", "trace"
 format = "pretty"  # or "json", "compact"
-file = "cargo-optimize.log"
+file = "autotune.log"
 color = true
 
 [logging.filters]
 # Fine-grained logging control
-"cargo_optimize::linker" = "debug"
-"cargo_optimize::cache" = "warn"
+"autotune::linker" = "debug"
+"autotune::cache" = "warn"
 ```
 
 ---
@@ -352,14 +352,14 @@ All settings can be overridden via environment variables:
 
 ```bash
 # Override any setting
-CARGO_OPTIMIZE_LINKER_PREFERRED=mold
-CARGO_OPTIMIZE_PARALLEL_JOBS=75%  # Percentage support!
-CARGO_OPTIMIZE_CACHE_MAX_SIZE=10%  # 10% of disk
-CARGO_OPTIMIZE_ENABLED=false  # Disable entirely
+autotune_LINKER_PREFERRED=mold
+autotune_PARALLEL_JOBS=75%  # Percentage support!
+autotune_CACHE_MAX_SIZE=10%  # 10% of disk
+autotune_ENABLED=false  # Disable entirely
 
 # Special variables
-CARGO_OPTIMIZE_CONFIG=/path/to/config.toml
-CARGO_OPTIMIZE_PROFILE=production
+autotune_CONFIG=/path/to/config.toml
+autotune_PROFILE=production
 ```
 
 ---
@@ -368,16 +368,16 @@ CARGO_OPTIMIZE_PROFILE=production
 
 ```bash
 # Override any configuration
-cargo optimize --linker=mold --jobs=75% --cache-size=10%
+cargo autotune --linker=mold --jobs=75% --cache-size=10%
 
 # Profiles
-cargo optimize --profile=ci
+cargo autotune --profile=ci
 
 # Disable features
-cargo optimize --no-cache --no-parallel
+cargo autotune --no-cache --no-parallel
 
 # Dry run
-cargo optimize --dry-run
+cargo autotune --dry-run
 ```
 
 ---
@@ -424,7 +424,7 @@ See Future-Features.md for details on these advanced features.
 
 ### Minimal Configuration (Most users)
 ```toml
-# cargo-optimize.toml
+# autotune.toml
 # Empty file - use all defaults!
 ```
 

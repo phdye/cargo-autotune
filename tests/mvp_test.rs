@@ -1,4 +1,4 @@
-//! MVP tests for cargo-optimize
+//! MVP tests for cargo-autotune
 //! 
 //! Standard tests using #[test] attributes for nextest/pytest compatibility
 
@@ -7,7 +7,7 @@ use std::path::Path;
 #[test]
 fn mvp_version_test() {
     // Test that version function exists and returns expected format
-    let version = cargo_optimize::version();
+    let version = autotune::version();
     assert!(!version.is_empty(), "Version should not be empty");
     assert!(version.contains("0.1"), "Version should contain 0.1");
 }
@@ -24,15 +24,15 @@ fn mvp_config_path_test() {
 fn mvp_exports_test() {
     // Test that expected functions are exported
     // This will fail to compile if they're not exported
-    let _ = cargo_optimize::version;
-    let _ = cargo_optimize::auto_configure;
+    let _ = autotune::version;
+    let _ = autotune::auto_configure;
     assert!(true, "Functions are exported correctly");
 }
 
 #[test]
 fn mvp_no_panic_test() {
     // Test that creating an MvpConfig doesn't panic
-    use cargo_optimize::mvp::MvpConfig;
+    use autotune::mvp::MvpConfig;
     let config = MvpConfig::default();
     
     // Verify the config has reasonable defaults

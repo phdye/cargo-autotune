@@ -1,11 +1,11 @@
 #[test]
 fn debug_figment_loading() {
-    use cargo_optimize::config::*;
+    use autotune::config::*;
     use std::fs;
     use tempfile::TempDir;
     
     let temp_dir = TempDir::new().expect("Failed to create temp dir");
-    let config_path = temp_dir.path().join("cargo-optimize.toml");
+    let config_path = temp_dir.path().join("cargo-autotune.toml");
     
     // Write config
     let config_content = r#"

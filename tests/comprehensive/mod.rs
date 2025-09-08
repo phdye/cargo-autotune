@@ -231,7 +231,7 @@ impl FoundationTestResults {
     
     fn generate_foundation_summary_report(results: &FoundationTestResults) {
         let summary_content = format!(r#"# Foundation Comprehensive Testing Summary Report
-## cargo-optimize MVP v0.1.0
+## cargo-autotune MVP v0.1.0
 
 **Report Generated**: {}
 **Test Execution Time**: {:?}
@@ -239,7 +239,7 @@ impl FoundationTestResults {
 
 ## Executive Summary
 
-Foundation & Critical Path Testing has been completed for cargo-optimize MVP v0.1.0.
+Foundation & Critical Path Testing has been completed for cargo-autotune MVP v0.1.0.
 This phase focused on establishing the testing infrastructure and validating core functionality
 under normal and stress conditions.
 
@@ -301,7 +301,7 @@ under normal and stress conditions.
     
     fn generate_handoff_package(results: &FoundationTestResults) {
         let handoff_content = format!(r#"# Foundation → Quality Assurance Handoff Package
-## cargo-optimize MVP Comprehensive Testing
+## cargo-autotune MVP Comprehensive Testing
 
 ### Handoff Status: {}
 

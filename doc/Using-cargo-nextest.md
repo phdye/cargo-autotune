@@ -1,4 +1,4 @@
-# Using cargo-nextest with cargo-optimize
+# Using cargo-nextest with autotune
 
 ## Quick Start
 
@@ -123,7 +123,7 @@ For GitHub Actions:
 **Issue**: Can't see test output
 **Fix**: Use `cargo nextest run --no-capture`
 
-### Benefits for cargo-optimize
+### Benefits for autotune
 
 1. **Clear test counts**: No more confusion about how many tests ran
 2. **Performance tracking**: See which tests are slow

@@ -25,9 +25,9 @@ jobs:
         cat > badges.md <<'END'
         ![CI](https://github.com/${{ github.repository }}/workflows/CI/badge.svg)
         ![Coverage](https://codecov.io/gh/${{ github.repository }}/branch/main/graph/badge.svg)
-        ![Crates.io](https://img.shields.io/crates/v/cargo-optimize.svg)
-        ![License](https://img.shields.io/crates/l/cargo-optimize.svg)
-        ![Downloads](https://img.shields.io/crates/d/cargo-optimize.svg)
+        ![Crates.io](https://img.shields.io/crates/v/cargo-autotune.svg)
+        ![License](https://img.shields.io/crates/l/cargo-autotune.svg)
+        ![Downloads](https://img.shields.io/crates/d/cargo-autotune.svg)
         END
     
     - name: Deploy to GitHub Pages

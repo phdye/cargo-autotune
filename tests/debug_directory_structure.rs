@@ -1,6 +1,6 @@
 #[test]
 fn debug_directory_structure() {
-    use cargo_optimize::config::*;
+    use autotune::config::*;
     use std::fs;
     use tempfile::TempDir;
     
@@ -23,13 +23,13 @@ fn debug_directory_structure() {
     fs::write(&config_path, "[build]\njobs = 2\n").expect("Failed to write config");
     println!("Config path: {:?}, exists: {}", config_path, config_path.exists());
     
-    // Create cargo-optimize.toml
-    let optimize_config_path = temp_dir.path().join("cargo-optimize.toml");
+    // Create cargo-autotune.toml
+    let optimize_config_path = temp_dir.path().join("cargo-autotune.toml");
     fs::write(&optimize_config_path, r#"
 [global]
 optimization_level = "aggressive"
 auto_detect_hardware = false
-"#).expect("Failed to write cargo-optimize.toml");
+"#).expect("Failed to write cargo-autotune.toml");
     
     // No need to change directory - use base_dir instead
     println!("Temp dir: {:?}", temp_dir.path());

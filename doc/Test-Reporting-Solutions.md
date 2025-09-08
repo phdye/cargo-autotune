@@ -1,4 +1,4 @@
-# Test Reporting Solutions for cargo-optimize
+# Test Reporting Solutions for autotune
 
 ## Problem Statement
 The default `cargo test` output is misleading when running multiple test modules. Each test binary (unit tests, integration tests, doc tests) reports its own summary line, making the last line appear to represent the total when it only represents the last test binary that ran.
@@ -40,7 +40,7 @@ cargo nextest run --partition 1/4   # Run tests in parallel partitions
 **Example Output:**
 ```
 Starting 9 tests across 3 binaries
-    PASS [   0.005s] cargo-optimize::tests::test_detect_linker
+    PASS [   0.005s] autotune::tests::test_detect_linker
     PASS [   0.003s] integration::test_full_optimization
     ... 
 Summary [   0.123s] 9 tests run: 9 passed, 0 skipped
@@ -130,8 +130,8 @@ cts   # Run with our custom summary
 
 ## Future Improvements
 
-1. **Integrate into cargo-optimize itself**
-   - Add `cargo optimize test` command
+1. **Integrate into autotune itself**
+   - Add `cargo autotune test` command
    - Automatically use best available test runner
    
 2. **Add test performance tracking**
@@ -144,7 +144,7 @@ cts   # Run with our custom summary
 
 ## Recommendation
 
-For the cargo-optimize project, we recommend using **cargo-nextest** as the primary test runner because:
+For the autotune project, we recommend using **cargo-nextest** as the primary test runner because:
 
 1. It solves the exact problem you identified (misleading output)
 2. Provides professional-grade test reporting

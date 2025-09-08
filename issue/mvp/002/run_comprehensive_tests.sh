@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Comprehensive test runner script for cargo-optimize
+# Comprehensive test runner script for cargo-autotune
 
 set -e
 
@@ -54,7 +54,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --help|-h)
-            echo "cargo-optimize comprehensive test runner"
+            echo "cargo-autotune comprehensive test runner"
             echo ""
             echo "Usage: $0 [OPTIONS]"
             echo ""

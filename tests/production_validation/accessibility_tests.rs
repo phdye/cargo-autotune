@@ -1,7 +1,7 @@
-//! Accessibility tests for cargo-optimize
+//! Accessibility tests for cargo-autotune
 //! Ensures CLI output is user-friendly and accessible
 
-use cargo_optimize::mvp::detect_best_linker;
+use autotune::mvp::detect_best_linker;
 
 #[cfg(test)]
 mod accessibility_tests {
@@ -70,7 +70,7 @@ mod accessibility_tests {
         
         // Verify output has proper structure
         let output = format!(
-            "cargo-optimize v0.1.0\n\
+            "cargo-autotune v0.1.0\n\
              Status: Checking for fast linkers...\n\
              Found: rust-lld\n\
              Action: Configuring .cargo/config.toml\n\
@@ -88,7 +88,7 @@ mod accessibility_tests {
         // Test that verbose mode provides helpful details
         
         let verbose_output = format!(
-            "cargo-optimize v0.1.0 (verbose mode)\n\
+            "cargo-autotune v0.1.0 (verbose mode)\n\
              Platform: {}\n\
              Checking linkers:\n\
              - rust-lld: checking... found at ~/.rustup/...\n\
@@ -111,7 +111,7 @@ mod accessibility_advanced {
     #[test]
     fn test_help_text_clarity() {
         // Ensure help text is comprehensive and clear
-        let help_text = "cargo-optimize - Automatically optimize Rust build times
+        let help_text = "cargo-autotune - Automatically optimize Rust build times
 
 USAGE:
     cargo optimize [OPTIONS]

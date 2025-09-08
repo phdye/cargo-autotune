@@ -1,6 +1,6 @@
-# Contributing to cargo-optimize
+# Contributing to cargo-autotune
 
-Thank you for your interest in contributing to cargo-optimize! This document provides guidelines and instructions for contributing to the project.
+Thank you for your interest in contributing to cargo-autotune! This document provides guidelines and instructions for contributing to the project.
 
 ## Code of Conduct
 
@@ -20,7 +20,7 @@ Before creating bug reports, please check existing issues to avoid duplicates. W
 2. **Steps to reproduce**
 3. **Expected behavior**
 4. **Actual behavior**
-5. **System information** (OS, Rust version, cargo-optimize version)
+5. **System information** (OS, Rust version, cargo-autotune version)
 6. **Relevant logs or error messages**
 
 ### Suggesting Enhancements
@@ -51,8 +51,8 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 
 ```bash
 # Clone your fork
-git clone https://github.com/your-username/cargo-optimize
-cd cargo-optimize
+git clone https://github.com/your-username/cargo-autotune
+cd cargo-autotune
 
 # On Unix/Linux: Set correct file permissions
 chmod +x fix-permissions.sh && ./fix-permissions.sh
@@ -144,11 +144,11 @@ Closes #123
 ## Project Structure
 
 ```
-cargo-optimize/
+cargo-autotune/
 ├── src/
 │   ├── lib.rs           # Library entry point
 │   ├── bin/
-│   │   └── cargo-optimize.rs  # CLI binary
+│   │   └── cargo-autotune.rs  # CLI binary
 │   ├── analyzer.rs      # Project analysis
 │   ├── cache.rs         # Build cache management
 │   ├── config.rs        # Configuration structures
@@ -255,4 +255,4 @@ Contributors will be recognized in:
 - Release notes
 - Project README
 
-Thank you for contributing to cargo-optimize! 🚀
+Thank you for contributing to cargo-autotune! 🚀

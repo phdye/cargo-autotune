@@ -1,4 +1,4 @@
-//! # cargo-optimize
+//! # cargo-autotune
 //!
 //! Automatically optimize Rust build times with zero configuration.
 //!
@@ -7,12 +7,12 @@
 //! Add to your `Cargo.toml`:
 //! ```toml
 //! [build-dependencies]
-//! cargo-optimize = "0.1"
+//! autotune = "0.1"
 //! ```
 //!
 //! In your `build.rs`:
 //! ```no_run
-//! cargo_optimize::auto_configure();
+//! autotune::auto_configure();
 //! ```
 //!
 //! That's it! Your builds will automatically be optimized.
@@ -33,7 +33,7 @@ pub use mvp::auto_configure_mvp as auto_configure;
 /// 
 /// Provides enhanced configuration management with support for:
 /// - Safe merging of existing configurations
-/// - Multi-file config support (.cargo/config.toml + cargo-optimize.toml)
+/// - Multi-file config support (.cargo/config.toml + cargo-autotune.toml)
 /// - Profile system (dev/test/release/bench)
 /// - Backup and rollback capabilities
 pub mod config;
@@ -95,7 +95,7 @@ pub mod cache {
     pub struct CacheConfig;
 }
 
-/// Get the version of cargo-optimize
+/// Get the version of cargo-autotune
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }

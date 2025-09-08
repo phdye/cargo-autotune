@@ -1,4 +1,4 @@
-//! Comprehensive Test Suite for cargo-optimize MVP
+//! Comprehensive Test Suite for cargo-autotune MVP
 //! Foundation & Critical Path Testing
 //! 
 //! This test module runs the complete foundation test suite
@@ -12,7 +12,7 @@ fn test_foundation_comprehensive_suite() {
     use std::time::Instant;
     use comprehensive::run_foundation_comprehensive_testing;
     
-    println!("🚀 cargo-optimize MVP Comprehensive Testing Suite");
+    println!("🚀 cargo-autotune MVP Comprehensive Testing Suite");
     println!("=================================================");
     println!("Foundation & Critical Path Testing");
     println!("");

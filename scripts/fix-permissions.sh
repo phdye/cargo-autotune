@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fix file permissions for cargo-optimize project
+# Fix file permissions for cargo-autotune project
 # This script should be run from the project root: ./scripts/fix-permissions.sh
 
 set -e
@@ -7,7 +7,7 @@ set -e
 PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_ROOT"
 
-echo "🔧 Fixing file permissions for cargo-optimize project..."
+echo "🔧 Fixing file permissions for cargo-autotune project..."
 echo "Working directory: $PROJECT_ROOT"
 echo ""
 
@@ -35,7 +35,7 @@ echo "      • All .toml files (configuration)"
 echo "      • All .yml/.yaml files (CI configuration)"
 echo "      • All LICENSE files"
 echo "      • build.rs and other build files"
-echo "      • .gitignore, .gitattributes, .cargo-optimize.toml"
+echo "      • .gitignore, .gitattributes, .cargo-autotune.toml"
 echo "      • .bat files (Windows batch - no execute needed on Unix)"
 echo "      • .py files (Python scripts - use 'python script.py')"
 echo ""

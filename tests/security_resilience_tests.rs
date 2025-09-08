@@ -1,4 +1,4 @@
-//! Security & Resilience Tests for cargo-optimize
+//! Security & Resilience Tests for cargo-autotune
 //! 
 //! This module implements comprehensive security testing including:
 //! - Fuzz testing for input validation
@@ -8,7 +8,7 @@
 //!
 //! Test execution: cargo nextest run --test security_resilience_tests
 
-use cargo_optimize::mvp::detect_best_linker;
+use autotune::mvp::detect_best_linker;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};

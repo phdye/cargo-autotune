@@ -31,7 +31,7 @@ pub fn measure_linker_detection() -> Duration {
     let start = Instant::now();
     
     // Simulate the actual linker detection process
-    let _ = cargo_optimize::mvp::detect_best_linker();
+    let _ = autotune::mvp::detect_best_linker();
     
     start.elapsed()
 }
@@ -47,7 +47,7 @@ pub fn measure_config_generation() -> Duration {
     fs::create_dir_all(config_path.parent().unwrap()).unwrap();
     
     // Measure generation time
-    let _ = cargo_optimize::mvp::create_optimized_config(&config_path);
+    let _ = autotune::mvp::create_optimized_config(&config_path);
     
     start.elapsed()
 }

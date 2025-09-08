@@ -1,7 +1,7 @@
-# Project Plan: cargo-optimize Full Implementation
+# Project Plan: autotune Full Implementation
 
 ## Executive Summary
-Transform cargo-optimize from MVP (linker optimization only) into a comprehensive, zero-configuration Rust build optimization tool by **leveraging best-in-class crates** rather than building from scratch.
+Transform autotune from MVP (linker optimization only) into a comprehensive, zero-configuration Rust build optimization tool by **leveraging best-in-class crates** rather than building from scratch.
 
 ## Current State (MVP - v0.1.0)
 - ✅ Linker detection and configuration
@@ -98,7 +98,7 @@ git revert -m 1 <merge-commit-hash>
 # Document in issue/phase-N/rollback-NNN.md
 
 # User system rollback (to be implemented in Phase 1)
-cargo optimize rollback  # Restores original .cargo/config.toml from backup
+cargo autotune rollback  # Restores original .cargo/config.toml from backup
 ```
 
 ### Phase Completion Checklist
@@ -136,7 +136,7 @@ Before merging phase to main:
 ### Backward Compatibility
 - **MSRV**: Rust 1.70+ (document in Cargo.toml)
 - **Cargo versions**: Handle gracefully from 1.70 onward
-- **Config versioning**: Include version field in cargo-optimize.toml
+- **Config versioning**: Include version field in autotune.toml
 - **Migration support**: Provide upgrade path for config changes
 
 ### Testing Strategy Application

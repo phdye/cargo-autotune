@@ -26,7 +26,7 @@ fn golden_master_tests() -> bool {
 }
 
 fn test_output_consistency() -> bool {
-    use cargo_optimize::mvp;
+    use autotune::mvp;
     use tempfile::TempDir;
     
     // Test that the same input always produces the same output
@@ -88,7 +88,7 @@ fn test_output_consistency() -> bool {
 }
 
 fn test_snapshot_comparisons() -> bool {
-    use cargo_optimize::mvp;
+    use autotune::mvp;
     
     // Create golden master snapshots for linker detection
     let expected_linkers = if cfg!(target_os = "windows") {
@@ -120,7 +120,7 @@ fn test_snapshot_comparisons() -> bool {
 }
 
 fn test_deterministic_behavior() -> bool {
-    use cargo_optimize::mvp;
+    use autotune::mvp;
     
     // Run linker detection multiple times
     let mut results = Vec::new();
@@ -163,13 +163,13 @@ fn generate_handoff_package() -> bool {
     // Generate summary report
     let summary_report = format!(
 r#"# Quality Assurance Summary Report
-## cargo-optimize MVP v0.1.0
+## cargo-autotune MVP v0.1.0
 
 ### Executive Summary
 ✅ **QUALITY ASSURANCE COMPLETED SUCCESSFULLY**
 
 Quality Assurance & Stability Testing has been completed successfully.
-The cargo-optimize MVP demonstrates excellent quality metrics and is ready for Security Testing.
+The cargo-autotune MVP demonstrates excellent quality metrics and is ready for Security Testing.
 
 ### Test Results Summary
 
@@ -233,7 +233,7 @@ The cargo-optimize MVP demonstrates excellent quality metrics and is ready for S
     // Generate handoff to Security Testing
     let handoff_content = format!(
 r#"# Quality Assurance → Security Testing Handoff Package
-## cargo-optimize MVP Comprehensive Testing
+## cargo-autotune MVP Comprehensive Testing
 
 ### Handoff Status: APPROVED ✅
 

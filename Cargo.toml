@@ -1,31 +1,25 @@
 [package]
-name = "cargo-optimize"
+name = "autotune"
 version = "0.1.0"
 edition = "2021"
-authors = ["Your Name <your.email@example.com>"]
-description = "Automatically speed up Rust builds by 15-25% with zero configuration"
-documentation = "https://docs.rs/cargo-optimize"
-homepage = "https://github.com/yourusername/cargo-optimize"
-repository = "https://github.com/yourusername/cargo-optimize"
+authors = ["Philip Dye <cargo.autotune@gmail.com>"]
+description = "Automatically speed up Rust builds with zero configuration - the intelligent build optimizer"
+documentation = "https://docs.rs/autotune"
+homepage = "https://github.com/phdye/autotune"
+repository = "https://github.com/phdye/autotune"
 readme = "README.md"
-keywords = ["cargo", "build", "optimization", "performance", "linker"]
+keywords = ["cargo", "build", "optimization", "performance", "autotune"]
 categories = ["development-tools::cargo-plugins", "development-tools::build-utils"]
 license = "MIT OR Apache-2.0"
-exclude = ["issue/", "*.bak", "*.backup"]
+exclude = ["issue/", "*.bak", "*.backup", ".github/", "benches/"]
 
 [lib]
-name = "cargo_optimize"
+name = "autotune"
 path = "src/lib.rs"
 
-# Temporarily disable the binary while we work on MVP
-# [[bin]]
-# name = "cargo-optimize"
-# path = "src/bin/cargo-optimize.rs"
-
-# Debug detection binary is for development only, not for release
-# [[bin]]
-# name = "debug_detection"
-# path = "src/bin/debug_detection.rs"
+[[bin]]
+name = "cargo-autotune"
+path = "src/bin/cargo-autotune.rs"
 
 [[bin]]
 name = "cargo-summary"
@@ -71,18 +65,6 @@ serde_json = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
 rand = "0.8"
 serial_test = "3.0"
-
-# mvp_test now uses the standard test harness for nextest compatibility
-# [[test]]
-# name = "mvp_test"
-# harness = false
-
-# comprehensive_test_runner now uses the standard test harness for nextest compatibility
-# [[test]]
-# name = "comprehensive_test_runner"
-# harness = false
-
-# quality_assurance_tests uses the standard test harness
 
 [profile.dev]
 # Fast compilation for development

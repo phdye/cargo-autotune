@@ -54,7 +54,7 @@ impl Optimizer {
 
     /// Run the optimization process
     pub fn optimize(&mut self) -> Result<()> {
-        print_info("Starting cargo-optimize...");
+        print_info("Starting cargo-autotune...");
 
         // Step 1: Detect environment
         if self.config.auto_detect_hardware {
@@ -184,7 +184,7 @@ impl Optimizer {
         }
 
         // Set marker that optimizations are active
-        env::set_var("CARGO_OPTIMIZE_ACTIVE", "1");
+        env::set_var("AUTOTUNE_ACTIVE", "1");
 
         Ok(())
     }
@@ -481,7 +481,7 @@ impl Optimizer {
         println!("\n{}:", "Next Steps".bold());
         println!("  • Run 'cargo build' to see the improvements");
         println!("  • Use 'cargo clean' if you encounter any issues");
-        println!("  • Set CARGO_OPTIMIZE_DISABLE=1 to temporarily disable");
+        println!("  • Set AUTOTUNE_DISABLE=1 to temporarily disable");
 
         println!("\n{}", "=".repeat(60));
     }

@@ -10,7 +10,7 @@
 //! Each test uses a unique environment variable prefix to prevent interference
 //! when tests run in parallel. Tests no longer change the current directory.
 
-use cargo_optimize::config::*;
+use autotune::config::*;
 use std::fs;
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;
@@ -99,7 +99,7 @@ fn test_cache_size_percentage() {
 #[test]
 fn test_figment_layered_configuration() {
     let temp_dir = setup_test_env();
-    let config_path = temp_dir.path().join("cargo-optimize.toml");
+    let config_path = temp_dir.path().join("cargo-autotune.toml");
     let env_prefix = "TEST_FIGMENT_";
     
     // Create a custom configuration file
@@ -331,7 +331,7 @@ fn test_hardware_detection() {
 #[test]
 fn test_profile_selection() {
     let temp_dir = setup_test_env();
-    let config_path = temp_dir.path().join("cargo-optimize.toml");
+    let config_path = temp_dir.path().join("cargo-autotune.toml");
     let env_prefix = "TEST_PROFILE_SELECT_";
     
     // Create config with profile-specific settings
@@ -521,7 +521,7 @@ incremental = false
 max_backups = 3
 "#;
     
-    let config_path = temp_dir.path().join("cargo-optimize.toml");
+    let config_path = temp_dir.path().join("cargo-autotune.toml");
     fs::write(&config_path, custom_config).expect("Failed to write config");
     
     // Step 2: Set environment variable override

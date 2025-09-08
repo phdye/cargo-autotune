@@ -1,12 +1,12 @@
 #[test]
 fn debug_config_loading() {
-    use cargo_optimize::config::*;
+    use autotune::config::*;
     use std::fs;
     use tempfile::TempDir;
     
     // Create a temp directory for testing
     let temp_dir = TempDir::new().expect("Failed to create temp dir");
-    let config_path = temp_dir.path().join("cargo-optimize.toml");
+    let config_path = temp_dir.path().join("cargo-autotune.toml");
     
     // Write a test config
     let config_content = r#"
@@ -29,7 +29,7 @@ jobs = 2
     println!("Config content:\n{}", fs::read_to_string(&config_path).unwrap());
     
     // Set env var to ensure no hardware detection
-    std::env::set_var("CARGO_OPTIMIZE_GLOBAL__AUTO_DETECT_HARDWARE", "false");
+    std::env::set_var("autotune_GLOBAL__AUTO_DETECT_HARDWARE", "false");
     
     // Create manager
     let manager = ConfigManager::with_profile("dev")
@@ -47,7 +47,7 @@ jobs = 2
     }
     
     // Clean up
-    std::env::remove_var("CARGO_OPTIMIZE_GLOBAL__AUTO_DETECT_HARDWARE");
+    std::env::remove_var("autotune_GLOBAL__AUTO_DETECT_HARDWARE");
     
     // Do assertions
     assert_eq!(config.global.optimization_level, OptimizationLevel::Aggressive, 

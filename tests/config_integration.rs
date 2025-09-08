@@ -2,7 +2,7 @@
 //! 
 //! These tests verify core functionality without relying on complex directory operations
 
-use cargo_optimize::config::*;
+use autotune::config::*;
 use std::path::PathBuf;
 
 #[test]

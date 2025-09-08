@@ -4,12 +4,12 @@
 
 set -e
 
-echo "🏗️  Applying cargo-optimize architectural improvements..."
+echo "🏗️  Applying cargo-autotune architectural improvements..."
 echo ""
 
 # Check we're in the right directory
 if [[ ! -f "Cargo.toml" ]] || [[ ! -d "src" ]]; then
-    echo "❌ Error: Please run this script from the cargo-optimize project root"
+    echo "❌ Error: Please run this script from the cargo-autotune project root"
     exit 1
 fi
 
@@ -40,7 +40,7 @@ echo "   ✅ Changes staged"
 echo ""
 
 echo "4️⃣  Testing CLI compilation..."
-if cargo check --bin cargo-optimize; then
+if cargo check --bin cargo-autotune; then
     echo "   ✅ CLI compiles successfully"
 else
     echo "   ❌ CLI compilation failed - please fix before committing"
@@ -61,7 +61,7 @@ BREAKING CHANGE: Removed setup.sh and setup.bat scripts
 - Fix file permissions across the project
 
 End users should now use:
-  cargo install cargo-optimize
+  cargo install cargo-autotune
   cargo optimize setup
 
 Instead of downloading/running setup scripts.
@@ -82,7 +82,7 @@ echo "   ✅ Updated: scripts/README.md with proper documentation"
 echo "   ✅ Fixed: File permissions across project"
 echo ""
 echo "🎯 New user workflow:"
-echo "   cargo install cargo-optimize"
+echo "   cargo install cargo-autotune"
 echo "   cargo optimize setup"
 echo ""
 echo "🛠️  New contributor workflow:"

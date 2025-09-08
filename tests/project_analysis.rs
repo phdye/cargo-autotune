@@ -6,7 +6,7 @@
 //! - Feature optimization suggestions
 //! - Build metrics calculation
 
-use cargo_optimize::analysis::{
+use autotune::analysis::{
     analyze_project, ImpactLevel,
 };
 use std::fs;
@@ -147,14 +147,14 @@ fn test_workspace_analysis() {
 
 #[test]
 fn test_current_directory_analysis() {
-    // Analyze the cargo-optimize project itself
+    // Analyze the cargo-autotune project itself
     let analysis = analyze_project(None);
     
     // Should work without panicking
     assert!(analysis.is_ok());
     
     if let Ok(analysis) = analysis {
-        // cargo-optimize should have some dependencies
+        // cargo-autotune should have some dependencies
         assert!(analysis.total_dependencies > 0);
         assert!(analysis.direct_dependencies > 0);
         

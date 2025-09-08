@@ -251,7 +251,7 @@ impl LinkerConfig {
             if !existing_config.is_empty() && !existing_config.ends_with('\n') {
                 existing_config.push('\n');
             }
-            existing_config.push_str("\n# Added by cargo-optimize\n");
+            existing_config.push_str("\n# Added by cargo-autotune\n");
             existing_config.push_str(content);
             existing_config.push('\n');
 

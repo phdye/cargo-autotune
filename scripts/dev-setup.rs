@@ -1,8 +1,8 @@
 #!/usr/bin/env rust-script
-//! Development environment setup for cargo-optimize contributors
+//! Development environment setup for cargo-autotune contributors
 //! 
 //! This script sets up the development environment with all necessary tools
-//! for contributing to the cargo-optimize project.
+//! for contributing to the cargo-autotune project.
 //!
 //! Usage:
 //!   rust-script scripts/dev-setup.rs
@@ -20,13 +20,13 @@ use std::fs;
 use std::path::Path;
 
 fn main() {
-    println!("🛠️  cargo-optimize Development Environment Setup");
+    println!("🛠️  cargo-autotune Development Environment Setup");
     println!("Setting up tools and configurations for contributors...");
     println!();
     
     // Check we're in the right directory
     if !Path::new("Cargo.toml").exists() || !Path::new("src").exists() {
-        error("Please run this script from the cargo-optimize project root directory");
+        error("Please run this script from the cargo-autotune project root directory");
     }
     
     // Check Rust installation
@@ -105,9 +105,9 @@ fn main() {
     println!("  cargo run --example basic        # Test library changes");
     println!();
     println!("🔗 Useful links:");
-    println!("  Docs: https://docs.rs/cargo-optimize");
+    println!("  Docs: https://docs.rs/cargo-autotune");
     println!("  Contributing: ./CONTRIBUTING.md");
-    println!("  Issues: https://github.com/your-repo/cargo-optimize/issues");
+    println!("  Issues: https://github.com/your-repo/cargo-autotune/issues");
     println!();
     println!("Happy contributing! 🎉");
 }
@@ -153,7 +153,7 @@ fn install_cargo_tool(tool: &str, description: &str) {
 
 fn setup_git_hooks() {
     let pre_commit_hook = r#"#!/bin/sh
-# Pre-commit hook for cargo-optimize
+# Pre-commit hook for cargo-autotune
 set -e
 
 echo "🧪 Running pre-commit checks..."
@@ -229,7 +229,7 @@ fn setup_vscode_settings() {
 }
 
 fn create_dev_aliases() {
-    let aliases = r#"# cargo-optimize development aliases
+    let aliases = r#"# cargo-autotune development aliases
 # Add these to your shell profile (~/.bashrc, ~/.zshrc, etc.)
 
 # Quick commands

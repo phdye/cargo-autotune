@@ -3,7 +3,7 @@
 [changelog]
 header = """
 # Changelog\n
-All notable changes to cargo-optimize will be documented in this file.\n
+All notable changes to cargo-autotune will be documented in this file.\n
 """
 body = """
 {% if version %}\
@@ -14,7 +14,7 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
     ### {{ group | upper_first }}
     {% for commit in commits %}
-        - {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/user/cargo-optimize/commit/{{ commit.id }}))
+        - {{ commit.message | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/user/cargo-autotune/commit/{{ commit.id }}))
     {%- endfor %}
 {% endfor %}\n
 """

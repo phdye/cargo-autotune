@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# cargo-optimize setup script
-# This script helps set up cargo-optimize for a Rust project
+# cargo-autotune setup script
+# This script helps set up cargo-autotune for a Rust project
 
 set -e
 
@@ -29,10 +29,10 @@ if ! command -v cargo &> /dev/null; then
     error "Cargo is not installed. Please install Rust from https://rustup.rs/"
 fi
 
-# Check if cargo-optimize is installed
-if ! command -v cargo-optimize &> /dev/null; then
-    info "cargo-optimize is not installed. Installing..."
-    cargo install cargo-optimize || error "Failed to install cargo-optimize"
+# Check if cargo-autotune is installed
+if ! command -v cargo-autotune &> /dev/null; then
+    info "cargo-autotune is not installed. Installing..."
+    cargo install cargo-autotune || error "Failed to install cargo-autotune"
 fi
 
 # Parse arguments
@@ -47,7 +47,7 @@ if [ ! -f "Cargo.toml" ]; then
     error "No Cargo.toml found in $PROJECT_DIR. Is this a Rust project?"
 fi
 
-info "Setting up cargo-optimize for project in $PROJECT_DIR"
+info "Setting up cargo-autotune for project in $PROJECT_DIR"
 
 # Run analysis first
 info "Analyzing project structure..."
@@ -91,7 +91,7 @@ info "Showing cache statistics..."
 cargo optimize stats || true
 
 # Success!
-echo -e "\n${GREEN}✓ cargo-optimize successfully configured!${NC}"
+echo -e "\n${GREEN}✓ cargo-autotune successfully configured!${NC}"
 echo -e "\nYour builds should now be significantly faster."
 echo -e "\nUseful commands:"
 echo "  cargo optimize benchmark  # Measure improvement"

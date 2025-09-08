@@ -6,7 +6,7 @@
 //! - Fallback mechanisms
 //! - Resource checking
 
-use cargo_optimize::hardware::*;
+use autotune::hardware::*;
 use std::thread;
 use std::time::Duration;
 

@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial release of cargo-optimize
+- Initial release of cargo-autotune
 - Automatic hardware detection (CPU cores, memory, architecture)
 - Project structure analysis (lines of code, dependencies, complexity)
 - Smart linker selection (mold, lld, gold)
@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dry-run mode for testing changes
 - Benchmark command to measure improvements
 - Installation command for required tools
-- Configuration file support (.cargo-optimize.toml)
+- Configuration file support (.cargo-autotune.toml)
 - Extensive documentation and examples
 
 ### Features
@@ -35,5 +35,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial public release
 
-[Unreleased]: https://github.com/yourusername/cargo-optimize/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/yourusername/cargo-optimize/releases/tag/v0.1.0
+[Unreleased]: https://github.com/yourusername/cargo-autotune/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/yourusername/cargo-autotune/releases/tag/v0.1.0

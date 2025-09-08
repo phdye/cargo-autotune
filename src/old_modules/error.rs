@@ -1,11 +1,11 @@
-//! Error types for cargo-optimize
+//! Error types for cargo-autotune
 
 use thiserror::Error;
 
-/// Result type for cargo-optimize operations
+/// Result type for cargo-autotune operations
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// Main error type for cargo-optimize
+/// Main error type for cargo-autotune
 #[derive(Error, Debug)]
 pub enum Error {
     /// I/O error
@@ -145,7 +145,7 @@ impl Error {
     pub fn user_message(&self) -> String {
         match self {
             Self::UnsupportedPlatform(_) => {
-                format!("{}\nPlease report this issue at https://github.com/yourusername/cargo-optimize/issues", self)
+                format!("{}\nPlease report this issue at https://github.com/yourusername/cargo-autotune/issues", self)
             }
             Self::MissingDependency(dep) => {
                 format!(

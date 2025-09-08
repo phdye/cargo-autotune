@@ -1,10 +1,10 @@
 #!/bin/bash
 
 # MVP Demo Script - Shows the core concept working
-# This demonstrates what cargo-optimize will do automatically
+# This demonstrates what cargo-autotune will do automatically
 # Works with Windows Rust from Cygwin
 
-echo "=== cargo-optimize MVP Demo ==="
+echo "=== cargo-autotune MVP Demo ==="
 echo "Demonstrating automatic linker optimization"
 echo
 

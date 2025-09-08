@@ -1,4 +1,4 @@
-//! Build script for cargo-optimize
+//! Build script for cargo-autotune
 
 fn main() {
     // Set version information

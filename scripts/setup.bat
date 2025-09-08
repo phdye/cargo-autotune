@@ -1,6 +1,6 @@
 @echo off
-REM cargo-optimize setup script for Windows
-REM This script helps set up cargo-optimize for a Rust project
+REM cargo-autotune setup script for Windows
+REM This script helps set up cargo-autotune for a Rust project
 
 setlocal enabledelayedexpansion
 
@@ -11,13 +11,13 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-REM Check if cargo-optimize is installed
-where cargo-optimize >nul 2>nul
+REM Check if cargo-autotune is installed
+where cargo-autotune >nul 2>nul
 if %errorlevel% neq 0 (
-    echo [INFO] cargo-optimize is not installed. Installing...
-    cargo install cargo-optimize
+    echo [INFO] cargo-autotune is not installed. Installing...
+    cargo install cargo-autotune
     if %errorlevel% neq 0 (
-        echo [ERROR] Failed to install cargo-optimize
+        echo [ERROR] Failed to install cargo-autotune
         exit /b 1
     )
 )
@@ -42,7 +42,7 @@ if not exist "Cargo.toml" (
     exit /b 1
 )
 
-echo [INFO] Setting up cargo-optimize for project in %PROJECT_DIR%
+echo [INFO] Setting up cargo-autotune for project in %PROJECT_DIR%
 
 REM Run analysis first
 echo [INFO] Analyzing project structure...
@@ -91,7 +91,7 @@ cargo optimize stats
 
 REM Success!
 echo.
-echo [SUCCESS] cargo-optimize successfully configured!
+echo [SUCCESS] cargo-autotune successfully configured!
 echo.
 echo Your builds should now be significantly faster.
 echo.

@@ -14,7 +14,7 @@
 
 // These imports are used in test modules via super::*
 #[allow(unused_imports)]
-use cargo_optimize::mvp::{auto_configure_with_options, auto_configure_with_options_at, MvpConfig};
+use autotune::mvp::{auto_configure_with_options, auto_configure_with_options_at, MvpConfig};
 #[allow(unused_imports)]
 use std::fs;
 #[allow(unused_imports)]

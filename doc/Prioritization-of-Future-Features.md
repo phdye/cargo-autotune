@@ -1,4 +1,4 @@
-# Cargo-Optimize Future Features - Priority Matrix
+# autotune Future Features - Priority Matrix
 
 ## **🔥 TIER 1: Maximum Impact, Universal Benefit**
 

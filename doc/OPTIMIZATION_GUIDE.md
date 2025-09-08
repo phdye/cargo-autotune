@@ -1,6 +1,6 @@
 # Rust Build Optimization Guide
 
-This document explains the optimization techniques used by cargo-optimize and how they work.
+This document explains the optimization techniques used by autotune and how they work.
 
 ## Table of Contents
 
@@ -14,7 +14,7 @@ This document explains the optimization techniques used by cargo-optimize and ho
 
 ## Linker Optimizations
 
-The linker is often the bottleneck in Rust builds, especially for large projects. cargo-optimize automatically selects and configures the fastest available linker.
+The linker is often the bottleneck in Rust builds, especially for large projects. autotune automatically selects and configures the fastest available linker.
 
 ### Linker Comparison
 
@@ -28,7 +28,7 @@ The linker is often the bottleneck in Rust builds, especially for large projects
 
 ### How It Works
 
-1. **Detection**: cargo-optimize checks which linkers are installed
+1. **Detection**: autotune checks which linkers are installed
 2. **Selection**: Chooses the fastest available linker
 3. **Configuration**: Sets up rustc flags and cargo configuration
 4. **Verification**: Tests that the linker works correctly
@@ -62,7 +62,7 @@ Build caching can dramatically reduce compilation time by reusing previously com
 ### Cache Configuration
 
 ```bash
-# Environment variables set by cargo-optimize
+# Environment variables set by autotune
 export RUSTC_WRAPPER=sccache
 export SCCACHE_CACHE_SIZE=10G
 export SCCACHE_DIR=~/.cache/sccache
@@ -72,13 +72,13 @@ export SCCACHE_DIR=~/.cache/sccache
 
 Monitor cache effectiveness:
 ```bash
-cargo optimize stats
+cargo autotune stats
 # Shows hit rate, cache size, etc.
 ```
 
 ## Compilation Parallelism
 
-Rust can compile multiple crates and modules in parallel. cargo-optimize optimizes parallelism based on your hardware.
+Rust can compile multiple crates and modules in parallel. autotune optimizes parallelism based on your hardware.
 
 ### Key Settings
 
@@ -104,7 +104,7 @@ codegen-units = 1    # Maximum optimization
 
 ## Build Profiles
 
-cargo-optimize creates optimized profiles for different scenarios:
+autotune creates optimized profiles for different scenarios:
 
 ### Development Profile
 Optimized for fast iteration:
@@ -178,17 +178,17 @@ incremental = false    # Clean builds
       target
     key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
-- run: cargo optimize -O conservative
+- run: cargo autotune -O conservative
 ```
 
 ### Docker
 ```dockerfile
 # Multi-stage build with caching
 FROM rust:latest as builder
-RUN cargo install cargo-optimize sccache
+RUN cargo install autotune sccache
 ENV RUSTC_WRAPPER=sccache
 COPY . .
-RUN cargo optimize && cargo build --release
+RUN cargo autotune && cargo build --release
 ```
 
 ### Best Practices
@@ -210,14 +210,14 @@ time cargo build
 
 2. **With optimizations**:
 ```bash
-cargo optimize
+cargo autotune
 cargo clean
 time cargo build
 ```
 
 3. **Detailed analysis**:
 ```bash
-cargo optimize benchmark --iterations 5
+cargo autotune benchmark --iterations 5
 ```
 
 ### Profiling Build Times
@@ -316,7 +316,7 @@ Start
 
 ## Performance Metrics
 
-Typical improvements with cargo-optimize:
+Typical improvements with autotune:
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|

@@ -15,7 +15,7 @@ DETECTION_TIME=$(cargo run --release --example quick_start 2>&1 | grep "Detectio
 echo '    "detection_time_ms": '$DETECTION_TIME',' >> $OUTPUT_FILE
 
 # Memory usage (simplified)
-MEMORY=$(ps aux | grep cargo-optimize | awk '{print $6}' | head -1)
+MEMORY=$(ps aux | grep cargo-autotune | awk '{print $6}' | head -1)
 echo '    "memory_kb": '$MEMORY >> $OUTPUT_FILE
 
 echo '  },' >> $OUTPUT_FILE

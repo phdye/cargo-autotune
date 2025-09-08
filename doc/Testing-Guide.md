@@ -1,8 +1,8 @@
-# Testing cargo-optimize
+# Testing autotune
 
 ## Running Tests
 
-cargo-optimize uses standard Rust testing infrastructure. No special tools are required.
+autotune uses standard Rust testing infrastructure. No special tools are required.
 
 ```bash
 # Run all tests

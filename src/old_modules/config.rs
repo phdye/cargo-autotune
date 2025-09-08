@@ -1,9 +1,9 @@
-//! Configuration for cargo-optimize
+//! Configuration for cargo-autotune
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-/// Main configuration structure for cargo-optimize
+/// Main configuration structure for cargo-autotune
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
     /// Optimization level

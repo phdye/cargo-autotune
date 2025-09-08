@@ -1,8 +1,8 @@
 //! Test helper functions
 
 /// Helper to create test hardware info with all required fields
-pub fn create_test_hardware_info() -> cargo_optimize::detector::HardwareInfo {
-    use cargo_optimize::detector::*;
+pub fn create_test_hardware_info() -> autotune::detector::HardwareInfo {
+    use autotune::detector::*;
 
     let cpu_info = CpuInfo {
         logical_cores: 4,

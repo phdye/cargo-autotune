@@ -1,4 +1,4 @@
-//! Configuration Management for cargo-optimize - Phase 1.1 Implementation
+//! Configuration Management for cargo-autotune - Phase 1.1 Implementation
 //! 
 //! This module provides sophisticated configuration management using:
 //! - Figment for layered configuration (defaults -> file -> env vars)

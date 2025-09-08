@@ -1,4 +1,4 @@
-//! Integration Tests for cargo-optimize MVP
+//! Integration Tests for cargo-autotune MVP
 //! API contract testing and config file integration
 
 use std::fs;

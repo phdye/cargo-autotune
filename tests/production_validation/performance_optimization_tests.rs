@@ -1,6 +1,6 @@
 //! Performance optimization validation
 
-use cargo_optimize::mvp::detect_best_linker;
+use autotune::mvp::detect_best_linker;
 use std::time::{Duration, Instant};
 
 #[cfg(test)]

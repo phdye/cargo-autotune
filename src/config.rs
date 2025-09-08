@@ -1,4 +1,4 @@
-//! Configuration Management for cargo-optimize - Phase 1.1 Implementation
+//! Configuration Management for cargo-autotune - Phase 1.1 Implementation
 //! 
 //! This module provides sophisticated configuration management using:
 //! - Figment for layered configuration (defaults -> file -> env vars)
@@ -43,7 +43,7 @@ pub enum ConfigError {
     Other(#[from] anyhow::Error),
 }
 
-/// Main configuration structure for cargo-optimize
+/// Main configuration structure for cargo-autotune
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Config {
     /// Optimization profiles for different build modes
@@ -349,7 +349,7 @@ pub struct BackupConfig {
 /// Metadata about the configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConfigMetadata {
-    /// Version of cargo-optimize that created this config
+    /// Version of cargo-autotune that created this config
     pub version: String,
     
     /// Timestamp when config was created/modified
@@ -373,7 +373,7 @@ pub struct ConfigManager {
 impl ConfigManager {
     /// Create a new configuration manager with layered sources
     pub fn new() -> Result<Self> {
-        Self::new_with_env_prefix("CARGO_OPTIMIZE_")
+        Self::new_with_env_prefix("AUTOTUNE")
     }
     
     /// Create a new configuration manager with custom environment prefix (for testing)
@@ -386,15 +386,15 @@ impl ConfigManager {
     /// Create a new configuration manager with a specific base directory
     /// This allows tests to work with isolated directories without changing the process's current directory
     pub fn new_with_base_dir(base_dir: &Path, env_prefix: &str) -> Result<Self> {
-        // Construct absolute path to cargo-optimize.toml
-        let config_file = base_dir.join("cargo-optimize.toml");
+        // Construct absolute path to cargo-autotune.toml
+        let config_file = base_dir.join("cargo-autotune.toml");
         
         // Build layered configuration with Figment
         let mut figment = Figment::new()
             // 1. Start with defaults
             .merge(Toml::string(&Self::default_config_toml()));
         
-        // 2. Merge with cargo-optimize.toml if it exists
+        // 2. Merge with cargo-autotune.toml if it exists
         if config_file.exists() {
             figment = figment.merge(Toml::file(&config_file));
         }
@@ -424,7 +424,7 @@ impl ConfigManager {
     
     /// Load configuration from a specific profile
     pub fn with_profile(profile: &str) -> Result<Self> {
-        Self::with_profile_and_env_prefix(profile, "CARGO_OPTIMIZE_")
+        Self::with_profile_and_env_prefix(profile, "AUTOTUNE")
     }
     
     /// Load configuration from a specific profile with custom environment prefix (for testing)
@@ -436,15 +436,15 @@ impl ConfigManager {
     
     /// Load configuration from a specific profile with a specific base directory
     pub fn with_profile_and_base_dir(profile: &str, base_dir: &Path, env_prefix: &str) -> Result<Self> {
-        // Construct absolute path to cargo-optimize.toml
-        let config_file = base_dir.join("cargo-optimize.toml");
+        // Construct absolute path to cargo-autotune.toml
+        let config_file = base_dir.join("cargo-autotune.toml");
         
         // Build layered configuration with Figment
         let mut figment = Figment::new()
             // 1. Start with defaults
             .merge(Toml::string(&Self::default_config_toml()));
         
-        // 2. Merge with cargo-optimize.toml if it exists
+        // 2. Merge with cargo-autotune.toml if it exists
         if config_file.exists() {
             figment = figment.merge(Toml::file(&config_file));
         }
@@ -523,7 +523,7 @@ impl ConfigManager {
         let content = doc.to_string();
         // If document is empty, at least add a comment
         let final_content = if content.trim().is_empty() {
-            "# Cargo configuration managed by cargo-optimize\n".to_string()
+            "# Cargo configuration managed by cargo-autotune\n".to_string()
         } else {
             content
         };
@@ -540,7 +540,7 @@ impl ConfigManager {
         // Add header comment if document is empty
         if doc.as_table().is_empty() {
             doc.decor_mut().set_prefix(
-                "# Cargo configuration - optimized by cargo-optimize\n\
+                "# Cargo configuration - optimized by cargo-autotune\n\
                  # This file has been automatically optimized for better build performance\n\n"
             );
         }

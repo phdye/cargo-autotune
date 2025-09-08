@@ -1,4 +1,4 @@
-//! Stress and Load Tests for cargo-optimize MVP
+//! Stress and Load Tests for cargo-autotune MVP
 //! Concurrent operations, resource exhaustion, memory leaks
 
 /// Concurrent Operations and Rapid Calls (40%)

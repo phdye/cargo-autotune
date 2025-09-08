@@ -1,4 +1,4 @@
-//! Utility functions for cargo-optimize
+//! Utility functions for cargo-autotune
 
 use crate::{Error, Result};
 use colored::Colorize;
@@ -75,14 +75,14 @@ pub fn is_ci() -> bool {
 
 /// Check if running with verbose output
 pub fn is_verbose() -> bool {
-    env::var("CARGO_OPTIMIZE_VERBOSE").is_ok()
+    env::var("AUTOTUNE_VERBOSE").is_ok()
         || env::var("VERBOSE").is_ok()
         || env::args().any(|arg| arg == "-v" || arg == "--verbose")
 }
 
 /// Check if running in dry-run mode
 pub fn is_dry_run() -> bool {
-    env::var("CARGO_OPTIMIZE_DRY_RUN").is_ok() || env::args().any(|arg| arg == "--dry-run")
+    env::var("AUTOTUNE_DRY_RUN").is_ok() || env::args().any(|arg| arg == "--dry-run")
 }
 
 /// Check if running in test mode

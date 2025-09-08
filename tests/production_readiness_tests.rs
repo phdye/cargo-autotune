@@ -1,5 +1,5 @@
 //! Production Readiness Test Runner
-//! Executes all production readiness tests for cargo-optimize
+//! Executes all production readiness tests for cargo-autotune
 
 // Include all production validation test modules
 mod production_validation {

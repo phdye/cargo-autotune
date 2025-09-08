@@ -1,9 +1,9 @@
-//! Example: Basic usage of cargo-optimize
+//! Example: Basic usage of cargo-autotune
 
 use cargo_optimize::{self, Config};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    println!("Basic cargo-optimize usage example\n");
+    println!("Basic cargo-autotune usage example\n");
 
     // Method 1: Auto-configure with defaults
     println!("Method 1: Auto-configure");

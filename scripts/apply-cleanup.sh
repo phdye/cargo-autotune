@@ -4,7 +4,7 @@
 
 set -e
 
-echo "🚀 Applying cargo-optimize project cleanup..."
+echo "🚀 Applying cargo-autotune project cleanup..."
 echo ""
 
 # 1. Fix file permissions
@@ -16,7 +16,7 @@ echo "2️⃣  Updating git index to track permission changes..."
 
 # Update git index to track permission changes
 # Remove execute permissions from files that shouldn't have them
-git update-index --chmod=-x *.md *.toml *.rs build.rs LICENSE* .gitignore .gitattributes .cargo-optimize.toml 2>/dev/null || true
+git update-index --chmod=-x *.md *.toml *.rs build.rs LICENSE* .gitignore .gitattributes .cargo-autotune.toml 2>/dev/null || true
 git update-index --chmod=-x doc/*.md examples/*.rs src/*.rs src/bin/*.rs tests/*.rs 2>/dev/null || true
 git update-index --chmod=-x .github/workflows/*.yml scripts/*.bat scripts/*.py 2>/dev/null || true
 

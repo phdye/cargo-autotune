@@ -1,8 +1,8 @@
 # Nextest Required on Windows
 
-## Why cargo-optimize Requires Nextest on Windows
+## Why autotune Requires Nextest on Windows
 
-When developing or testing cargo-optimize on Windows, you must use [cargo-nextest](https://nexte.st/) instead of the standard `cargo test` command. This document explains the technical reasons behind this requirement.
+When developing or testing autotune on Windows, you must use [cargo-nextest](https://nexte.st/) instead of the standard `cargo test` command. This document explains the technical reasons behind this requirement.
 
 ## The Problem
 
@@ -21,7 +21,7 @@ These failures are **not** bugs in the tests or the code - they are caused by Wi
 
 ## Root Cause: Windows File Locking
 
-cargo-optimize tests necessarily manipulate `.cargo/config.toml` files to verify correct behavior. This includes:
+autotune tests necessarily manipulate `.cargo/config.toml` files to verify correct behavior. This includes:
 - Creating config files
 - Modifying existing configs
 - Creating backup files
@@ -99,7 +99,7 @@ cargo nextest run --workspace
 
 ### Why not modify tests to avoid conflicts?
 - Tests correctly verify file manipulation behavior
-- cargo-optimize's core functionality involves modifying config files
+- autotune's core functionality involves modifying config files
 - Adding complex workarounds would reduce test effectiveness
 
 ### Why not use serial_test crate?
@@ -135,14 +135,14 @@ cargo nextest run
 
 Nextest is **required** on Windows because:
 1. Windows file locking prevents parallel test execution with standard `cargo test`
-2. cargo-optimize tests must manipulate config files as part of core functionality
+2. autotune tests must manipulate config files as part of core functionality
 3. Nextest's process isolation solves the file locking issue
 4. The performance trade-off (9s vs 3s) is acceptable for correct test execution
 
-This is not a limitation of cargo-optimize, but rather a necessary adaptation to Windows' file system behavior when testing file manipulation code.
+This is not a limitation of autotune, but rather a necessary adaptation to Windows' file system behavior when testing file manipulation code.
 
 ## Additional Resources
 
 - [Nextest Documentation](https://nexte.st/)
 - [Windows File Locking Behavior](https://docs.microsoft.com/en-us/windows/win32/fileio/locking-and-unlocking-byte-ranges-in-files)
-- [cargo-optimize Test Suite](../tests/)
+- [autotune Test Suite](../tests/)

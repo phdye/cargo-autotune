@@ -3,7 +3,7 @@ Looking at the MVP, it's functionally complete for the "Just-the-Linker" phase, 
 ## Step 1. **Actual Performance Measurement** (Most Important)
 We haven't actually measured the real-world impact yet. We should:
 ```bash
-# Test on cargo-optimize itself
+# Test on autotune itself
 mv .cargo/config.toml .cargo/config.toml.optimized
 cargo clean && time cargo build --release  # Baseline
 mv .cargo/config.toml.optimized .cargo/config.toml  
@@ -33,7 +33,7 @@ Currently hardcoded to x86_64. Should detect:
 ## Step 5. **Polish for Release**
 - Remove debug_detection binary
 - Clean up test outputs
-- Add a simple CLI: `cargo-optimize check` / `cargo-optimize apply` / `cargo-optimize revert`
+- Add a simple CLI: `autotune check` / `autotune apply` / `autotune revert`
 
 ## Step 6. **Create a Benchmark Script**
 ```bash

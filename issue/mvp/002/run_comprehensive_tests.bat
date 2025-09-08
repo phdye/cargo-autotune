@@ -1,5 +1,5 @@
 @echo off
-REM Comprehensive test runner script for cargo-optimize (Windows)
+REM Comprehensive test runner script for cargo-autotune (Windows)
 
 setlocal enabledelayedexpansion
 
@@ -77,7 +77,7 @@ echo Use --help for usage information
 exit /b 1
 
 :show_help
-echo cargo-optimize comprehensive test runner
+echo cargo-autotune comprehensive test runner
 echo.
 echo Usage: %~nx0 [OPTIONS]
 echo.

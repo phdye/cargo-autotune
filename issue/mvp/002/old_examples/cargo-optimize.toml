@@ -1,5 +1,5 @@
-# cargo-optimize configuration file
-# Place this file in your project root as .cargo-optimize.toml
+# cargo-autotune configuration file
+# Place this file in your project root as .cargo-autotune.toml
 
 # Optimization level: conservative, balanced, aggressive, or custom
 optimization_level = "balanced"

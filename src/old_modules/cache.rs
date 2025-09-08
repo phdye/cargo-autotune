@@ -393,10 +393,10 @@ impl CacheStats {
 /// Get the default cache directory
 fn get_cache_dir() -> Result<PathBuf> {
     if let Some(dir) = dirs::cache_dir() {
-        Ok(dir.join("cargo-optimize"))
+        Ok(dir.join("cargo-autotune"))
     } else {
         // Fallback to temp directory
-        Ok(env::temp_dir().join("cargo-optimize-cache"))
+        Ok(env::temp_dir().join("cargo-autotune-cache"))
     }
 }
 

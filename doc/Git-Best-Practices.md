@@ -1,4 +1,4 @@
-# Git Best Practices for cargo-optimize Development
+# Git Best Practices for autotune Development
 
 ## CRITICAL: Preserving Version History
 
@@ -80,7 +80,7 @@ git show --name-status
 4. **PowerShell/Windows equivalent**:
    ```powershell
    # In PowerShell (as used in this project)
-   cd C:\-\cygwin\root\home\phdyex\my-repos\cargo-optimize
+   cd C:\-\cygwin\root\home\phdyex\my-repos\autotune
    git mv src/analyzer.rs src/old_modules/analyzer.rs
    git mv src/cache.rs src/old_modules/cache.rs
    # ... etc

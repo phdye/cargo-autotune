@@ -1,14 +1,14 @@
 # Scripts Directory
 
-This directory contains **contributor development tools** for the cargo-optimize project. These scripts are for developers working on cargo-optimize itself, not for end users of the crate.
+This directory contains **contributor development tools** for the cargo-autotune project. These scripts are for developers working on cargo-autotune itself, not for end users of the crate.
 
 ## 🎯 **For End Users** (Don't use these scripts!)
 
-If you want to optimize your Rust project with cargo-optimize, **don't use the scripts in this directory.** Instead, use the CLI:
+If you want to optimize your Rust project with cargo-autotune, **don't use the scripts in this directory.** Instead, use the CLI:
 
 ```bash
-# Install cargo-optimize
-cargo install cargo-optimize
+# Install cargo-autotune
+cargo install cargo-autotune
 
 # Set up optimizations for your project
 cargo optimize setup
@@ -39,8 +39,8 @@ cargo optimize
 ### **First-time setup:**
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/cargo-optimize
-cd cargo-optimize
+git clone https://github.com/your-username/cargo-autotune
+cd cargo-autotune
 
 # 2. Set up development environment
 rust-script scripts/dev-setup.rs
@@ -107,7 +107,7 @@ For end users, the proper workflow is:
 
 ```bash
 # 1. Install the tool
-cargo install cargo-optimize
+cargo install cargo-autotune
 
 # 2. Set up your project
 cd my-rust-project

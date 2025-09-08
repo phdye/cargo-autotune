@@ -1,4 +1,4 @@
-//! Boundary Value and Edge Case Tests for cargo-optimize MVP
+//! Boundary Value and Edge Case Tests for cargo-autotune MVP
 //! Input validation, Unicode paths, permissions, cross-platform edge cases
 
 /// Input Validation and Core Boundary Tests (60%)

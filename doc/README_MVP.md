@@ -1,4 +1,4 @@
-# cargo-optimize MVP: Just the Linker
+# autotune MVP: Just the Linker
 
 ## The Problem
 You're waiting 2+ minutes for builds when you could be waiting 30 seconds.
@@ -11,13 +11,13 @@ One line that picks the fastest linker on your system. That's it.
 In any Rust project's `build.rs`:
 ```rust
 fn main() {
-    cargo_optimize::auto_configure();
+    autotune::auto_configure();
 }
 ```
 
 Or just call it once to generate `.cargo/config.toml`:
 ```rust
-cargo_optimize::auto_configure();
+autotune::auto_configure();
 ```
 
 ## What It Does
@@ -38,7 +38,7 @@ cargo test --test mvp_test -- --nocapture
 
 # 2. Benchmark on a real project
 cd /path/to/any/rust/project
-bash /path/to/cargo-optimize/benchmark_mvp.sh
+bash /path/to/autotune/benchmark_mvp.sh
 ```
 
 ## Why This Works

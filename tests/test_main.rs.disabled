@@ -1,4 +1,4 @@
-//! Main test configuration and entry point for cargo-optimize comprehensive test suite
+//! Main test configuration and entry point for cargo-autotune comprehensive test suite
 //!
 //! This module provides the main entry points for running the comprehensive test suite
 //! and coordinates different test categories.
@@ -163,7 +163,7 @@ fn main() {
 }
 
 fn print_help() {
-    println!("cargo-optimize comprehensive test suite");
+    println!("cargo-autotune comprehensive test suite");
     println!();
     println!("USAGE:");
     println!("    cargo test --bin test_main [OPTIONS]");

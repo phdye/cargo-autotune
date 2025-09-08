@@ -1,9 +1,9 @@
-/// Quick Start Example for cargo-optimize
+/// Quick Start Example for cargo-autotune
 /// 
-/// This example demonstrates the simplest way to use cargo-optimize
+/// This example demonstrates the simplest way to use cargo-autotune
 /// to automatically configure fast linkers for your project.
 fn main() {
-    println!("=== cargo-optimize Quick Start Example ===\n");
+    println!("=== cargo-autotune Quick Start Example ===\n");
     
     // That's literally it! One function call.
     cargo_optimize::auto_configure();

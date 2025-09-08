@@ -11,13 +11,13 @@ The optimization concepts can be generalized into an automated system where anyo
 In `Cargo.toml`:
 ```toml
 [build-dependencies]
-cargo-optimize = "0.1"
+autotune = "0.1"
 ```
 
 In `build.rs`:
 ```rust
 fn main() {
-    cargo_optimize::auto_configure();
+    autotune::auto_configure();
 }
 ```
 
@@ -59,7 +59,7 @@ fn main() {
 
 ## Real-World Impact
 
-### Before cargo-optimize
+### Before autotune
 ```
 cargo build: 2m 30s
 cargo test: 45s
@@ -67,7 +67,7 @@ Lines to configure: 100+
 Manual tuning required: Yes
 ```
 
-### After cargo-optimize
+### After autotune
 ```
 cargo build: 45s (70% faster)
 cargo test: 12s (73% faster)
@@ -78,7 +78,7 @@ Manual tuning required: No
 ## Implementation Strategy
 
 ### Phase 1: Core Library (Now Possible)
-- Create `cargo-optimize` crate
+- Create `autotune` crate
 - Implement in `build.rs`
 - Automatic detection and configuration
 - No manual intervention needed

@@ -1,6 +1,6 @@
 //! User Acceptance Testing - Real-world scenarios
 
-use cargo_optimize::mvp::{detect_best_linker, create_optimized_config};
+use autotune::mvp::{detect_best_linker, create_optimized_config};
 use std::fs;
 
 use tempfile::TempDir;
@@ -19,7 +19,7 @@ mod user_acceptance_tests {
         let cargo_toml = project_path.join("Cargo.toml");
         fs::write(&cargo_toml, "[package]\nname = \"test\"\nversion = \"0.1.0\"").unwrap();
         
-        // User runs cargo-optimize
+        // User runs cargo-autotune
         let linker = detect_best_linker();
         
         if let Ok(linker_name) = linker {
@@ -92,7 +92,7 @@ mod uat_advanced {
         // Test typical CI workflow
         
         // 1. Clone repository
-        // 2. Run cargo-optimize
+        // 2. Run cargo-autotune
         // 3. Build project
         // 4. Run tests
         

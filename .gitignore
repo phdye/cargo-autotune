@@ -38,12 +38,12 @@ cobertura.xml
 benchmark-results.txt
 
 # Cache directories
-.cargo-optimize-cache/
+.cargo-autotune-cache/
 .sccache/
 .ccache/
 
 # Local configuration
-.cargo-optimize.local.toml
+.cargo-autotune.local.toml
 .env
 
 # Coverage reports

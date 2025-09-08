@@ -6,7 +6,7 @@
 //! - Backup mechanism
 //! - Percentage value parsing
 
-use cargo_optimize::config::*;
+use autotune::config::*;
 use std::fs;
 use tempfile::TempDir;
 
@@ -66,7 +66,7 @@ optimization_level = "conservative"
 jobs = "50%"
 "#;
     
-    fs::write(temp_dir.path().join("cargo-optimize.toml"), config_content).expect("Failed to write config");
+    fs::write(temp_dir.path().join("cargo-autotune.toml"), config_content).expect("Failed to write config");
     
     // Create manager - should merge with defaults
     let manager = ConfigManager::new_with_base_dir(temp_dir.path(), "TEST_PHASE_1_1_FIGMENT_")

@@ -1,12 +1,12 @@
-# cargo-optimize 🚀
+# autotune 🚀
 
-[![Crates.io](https://img.shields.io/crates/v/cargo-optimize.svg)](https://crates.io/crates/cargo-optimize)
-[![Documentation](https://docs.rs/cargo-optimize/badge.svg)](https://docs.rs/cargo-optimize)
-[![License](https://img.shields.io/crates/l/cargo-optimize.svg)](LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/autotune.svg)](https://crates.io/crates/autotune)
+[![Documentation](https://docs.rs/autotune/badge.svg)](https://docs.rs/autotune)
+[![License](https://img.shields.io/crates/l/autotune.svg)](LICENSE)
 
 **Automatically speed up your Rust builds by 15-25% with zero configuration!**
 
-cargo-optimize automatically detects and configures the fastest available linker for your platform - no manual configuration required.
+autotune automatically detects and configures the fastest available linker for your platform - no manual configuration required.
 
 ## ✨ Current Features (v0.1.0 - MVP)
 
@@ -32,13 +32,13 @@ cargo-optimize automatically detects and configures the fastest available linker
 Add to your `Cargo.toml`:
 ```toml
 [build-dependencies]
-cargo-optimize = "0.1"
+autotune = "0.1"
 ```
 
 Create or add to your `build.rs`:
 ```rust
 fn main() {
-    cargo_optimize::auto_configure();
+    autotune::auto_configure();
 }
 ```
 
@@ -47,11 +47,11 @@ That's it! Your next build will automatically use the fastest available linker.
 ### Manual Usage
 
 ```rust
-use cargo_optimize;
+use autotune;
 
 fn main() {
     // Just call this once to set up optimizations
-    cargo_optimize::auto_configure();
+    autotune::auto_configure();
 }
 ```
 
@@ -160,4 +160,4 @@ This project is dual-licensed under MIT OR Apache-2.0.
 
 ---
 
-**cargo-optimize**: Because life's too short for slow builds! 🚀
+**autotune**: Because life's too short for slow builds! 🚀

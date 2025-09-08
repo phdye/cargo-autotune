@@ -44,27 +44,27 @@ pub fn auto_configure_with_options(config: MvpConfig) {
         Ok(linker) if linker != "default" => {
             match configure_linker_safe(&linker, &config) {
                 Ok(ConfigResult::Created) => {
-                    println!("cargo-optimize: ✅ Created .cargo/config.toml with {} linker", linker);
+                    println!("cargo-autotune: ✅ Created .cargo/config.toml with {} linker", linker);
                 }
                 Ok(ConfigResult::Updated) => {
-                    println!("cargo-optimize: ✅ Updated .cargo/config.toml to use {} linker", linker);
+                    println!("cargo-autotune: ✅ Updated .cargo/config.toml to use {} linker", linker);
                 }
                 Ok(ConfigResult::AlreadyOptimized) => {
-                    println!("cargo-optimize: ℹ️  Config already optimized with fast linker");
+                    println!("cargo-autotune: ℹ️  Config already optimized with fast linker");
                 }
                 Ok(ConfigResult::DryRun) => {
-                    println!("cargo-optimize: 🔍 Would configure {} linker (dry run)", linker);
+                    println!("cargo-autotune: 🔍 Would configure {} linker (dry run)", linker);
                 }
                 Err(e) => {
-                    eprintln!("cargo-optimize: ❌ Failed to configure linker: {}", e);
+                    eprintln!("cargo-autotune: ❌ Failed to configure linker: {}", e);
                 }
             }
         }
         Ok(_) => {
-            println!("cargo-optimize: ℹ️  No fast linker found - using default");
+            println!("cargo-autotune: ℹ️  No fast linker found - using default");
         }
         Err(e) => {
-            eprintln!("cargo-optimize: ❌ Error detecting linker: {}", e);
+            eprintln!("cargo-autotune: ❌ Error detecting linker: {}", e);
         }
     }
 }
@@ -75,27 +75,27 @@ pub fn auto_configure_with_options_at(config: MvpConfig, base_path: Option<&Path
         Ok(linker) if linker != "default" => {
             match configure_linker_safe_at(&linker, &config, base_path) {
                 Ok(ConfigResult::Created) => {
-                    println!("cargo-optimize: ✅ Created .cargo/config.toml with {} linker", linker);
+                    println!("cargo-autotune: ✅ Created .cargo/config.toml with {} linker", linker);
                 }
                 Ok(ConfigResult::Updated) => {
-                    println!("cargo-optimize: ✅ Updated .cargo/config.toml to use {} linker", linker);
+                    println!("cargo-autotune: ✅ Updated .cargo/config.toml to use {} linker", linker);
                 }
                 Ok(ConfigResult::AlreadyOptimized) => {
-                    println!("cargo-optimize: ℹ️  Config already optimized with fast linker");
+                    println!("cargo-autotune: ℹ️  Config already optimized with fast linker");
                 }
                 Ok(ConfigResult::DryRun) => {
-                    println!("cargo-optimize: 🔍 Would configure {} linker (dry run)", linker);
+                    println!("cargo-autotune: 🔍 Would configure {} linker (dry run)", linker);
                 }
                 Err(e) => {
-                    eprintln!("cargo-optimize: ❌ Failed to configure linker: {}", e);
+                    eprintln!("cargo-autotune: ❌ Failed to configure linker: {}", e);
                 }
             }
         }
         Ok(_) => {
-            println!("cargo-optimize: ℹ️  No fast linker found - using default");
+            println!("cargo-autotune: ℹ️  No fast linker found - using default");
         }
         Err(e) => {
-            eprintln!("cargo-optimize: ❌ Error detecting linker: {}", e);
+            eprintln!("cargo-autotune: ❌ Error detecting linker: {}", e);
         }
     }
 }
@@ -127,16 +127,16 @@ fn configure_linker_safe_at(linker: &str, config: &MvpConfig, base_path: Option<
             let existing_content = fs::read_to_string(&config_path)?;
             if has_linker_config(&existing_content) {
                 if is_using_fast_linker(&existing_content) {
-                    println!("cargo-optimize: Config already has fast linker (dry run)");
+                    println!("cargo-autotune: Config already has fast linker (dry run)");
                 } else {
-                    println!("cargo-optimize: Would update existing linker config (dry run)");
+                    println!("cargo-autotune: Would update existing linker config (dry run)");
                 }
             } else {
-                println!("cargo-optimize: Would append linker config to existing .cargo/config.toml (dry run)");
+                println!("cargo-autotune: Would append linker config to existing .cargo/config.toml (dry run)");
             }
         } else {
             // Don't create directories in dry-run mode
-            println!("cargo-optimize: Would create .cargo/config.toml with {} linker (dry run)", linker);
+            println!("cargo-autotune: Would create .cargo/config.toml with {} linker (dry run)", linker);
         }
         // IMPORTANT: Return early, do NOT continue to actual file operations
         return Ok(ConfigResult::DryRun);
@@ -163,7 +163,7 @@ fn configure_linker_safe_at(linker: &str, config: &MvpConfig, base_path: Option<
         if !is_valid_toml_syntax(&existing_content) {
             if config.backup {
                 let backup_path = backup_config(&config_path)?;
-                eprintln!("cargo-optimize: ⚠️  Existing config appears to be malformed. Backed up to {}", backup_path.display());
+                eprintln!("cargo-autotune: ⚠️  Existing config appears to be malformed. Backed up to {}", backup_path.display());
             }
             
             // If force flag is set, overwrite with new config
@@ -221,14 +221,14 @@ fn configure_linker_safe_at(linker: &str, config: &MvpConfig, base_path: Option<
         let content_with_header = if config.include_timestamps {
             let timestamp = format_timestamp();
             format!(
-                "# Cargo configuration - optimized by cargo-optimize\n\
+                "# Cargo configuration - optimized by cargo-autotune\n\
                  # Generated: {}\n\n{}",
                 timestamp,
                 new_content
             )
         } else {
             format!(
-                "# Cargo configuration - optimized by cargo-optimize\n\n{}",
+                "# Cargo configuration - optimized by cargo-autotune\n\n{}",
                 new_content
             )
         };
@@ -308,7 +308,7 @@ fn backup_config(config_path: &Path) -> io::Result<PathBuf> {
     }
     
     fs::copy(config_path, &final_backup_path)?;
-    println!("cargo-optimize: 📋 Backed up existing config to {}", final_backup_path.display());
+    println!("cargo-autotune: 📋 Backed up existing config to {}", final_backup_path.display());
     
     Ok(final_backup_path)
 }
@@ -370,7 +370,7 @@ fn merge_linker_config(existing: &str, new_config: &str, linker: &str, config: &
         merged.push_str(before_section);
         
         // Add comment about the update
-        merged.push_str(&format!("# Updated by cargo-optimize to use {} linker\n", linker));
+        merged.push_str(&format!("# Updated by cargo-autotune to use {} linker\n", linker));
         
         // Add the new configuration
         merged.push_str(new_config);
@@ -396,7 +396,7 @@ fn append_linker_config(existing: &str, new_config: &str, config: &MvpConfig) ->
     
     // Add a visual separator and comment
     result.push_str("\n# ============================================\n");
-    result.push_str("# Added by cargo-optimize for faster builds\n");
+    result.push_str("# Added by cargo-autotune for faster builds\n");
     if config.include_timestamps {
         result.push_str(&format!("# Timestamp: {}\n", format_timestamp()));
     }
@@ -590,7 +590,7 @@ mod tests {
         assert!(result.contains("linker = \"rust-lld\""));
         
         // Should have the comment header
-        assert!(result.contains("Added by cargo-optimize"));
+        assert!(result.contains("Added by cargo-autotune"));
     }
     
     #[test]
@@ -616,7 +616,7 @@ mod tests {
             assert!(result.contains("linker = \"rust-lld\""));
             
             // Should have update comment
-            assert!(result.contains("Updated by cargo-optimize"));
+            assert!(result.contains("Updated by cargo-autotune"));
         }
     }
 }
